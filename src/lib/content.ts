@@ -56,8 +56,8 @@ export const designProjects: Project[] = [
   },
 ];
 
-// Hobbies are split into two sub-collections.
-export const fashionPieces: Project[] = [
+// Hobbies — fashion pieces and keyboards live together in one collection.
+export const hobbyProjects: Project[] = [
   {
     title: "Placeholder Piece",
     description:
@@ -65,14 +65,11 @@ export const fashionPieces: Project[] = [
     tags: ["Sewing", "Outerwear"],
     year: "2026",
   },
-];
-
-export const keyboards: Project[] = [
   {
     title: "Placeholder Build",
     description:
       "Replace me. A keyboard build — case, switches, keycaps, and what makes it feel good.",
-    tags: ["65%", "Custom"],
+    tags: ["Keyboard", "Custom"],
     year: "2026",
   },
 ];
