@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { AnimatedBackground } from "@/components/animated-background";
+import { AuroraBackground } from "@/components/aurora-background";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,6 +12,12 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+// Modern geometric typeface for the nav links (logo stays on --font-heading).
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-nav",
   subsets: ["latin"],
 });
 
@@ -28,10 +34,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <AnimatedBackground />
+        <AuroraBackground />
         <SiteNav />
         <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
           {children}

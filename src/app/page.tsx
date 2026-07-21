@@ -32,7 +32,7 @@ export default function HomePage() {
             <Link
               key={section.slug}
               href={`/${section.slug}`}
-              className="group rounded-xl border p-6 transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group rounded-xl bg-card p-6 transition-colors hover:bg-[color-mix(in_oklch,var(--card),black_7%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div className="flex items-center justify-between">
                 <h3 className="font-heading text-xl font-semibold">{section.title}</h3>
