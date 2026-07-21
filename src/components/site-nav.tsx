@@ -37,7 +37,7 @@ function NavLink({
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "text-sm transition-colors hover:text-foreground",
+        "font-nav text-sm transition-colors hover:text-foreground",
         active ? "text-foreground font-medium" : "text-muted-foreground",
       )}
     >
@@ -52,7 +52,7 @@ export function SiteNav() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-background/80 backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link href="/" className="font-heading text-lg font-semibold tracking-tight">
           jing
