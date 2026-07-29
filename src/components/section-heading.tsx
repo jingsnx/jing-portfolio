@@ -11,7 +11,7 @@ export function SectionHeading({
         {title}
       </h1>
       {tagline ? (
-        <p className="mt-3 text-muted-foreground">{tagline}</p>
+        <p className="mt-3 font-mono text-muted-foreground">{tagline}</p>
       ) : null}
     </div>
   );

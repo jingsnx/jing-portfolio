@@ -1,6 +1,3 @@
-// Central content model for the portfolio.
-// Add new work by appending to these arrays — the pages render from them.
-
 export type Section = {
   slug: "code" | "design" | "hobbies";
   title: string;
@@ -28,48 +25,68 @@ export const sections: Section[] = [
 export type Project = {
   title: string;
   description: string;
-  /** Short tags rendered as badges. */
   tags: string[];
-  /** Optional external link (repo, live site, gallery). */
   href?: string;
-  /** Optional year for ordering / context. */
   year?: string;
 };
 
 export const codeProjects: Project[] = [
   {
-    title: "Placeholder Project",
+    title: "My Behavior Bridge",
     description:
-      "Replace me. A one-to-two sentence summary of what the project does and why it's interesting.",
-    tags: ["Next.js", "TypeScript"],
+      "A real-time behavior tracking and analytics platform purpose-built for special education classrooms.",
+    tags: ["React Native", "Expo", "Apollo Client", "GraphQL", "Redis", "MongoDb", "ArcJet", "Clerk", "PostHog", "TypeScript"],
     year: "2026",
   },
+  {
+    title: "Jing's Portfolio",
+    description:
+      "This portfolio site, built with Next.js and TypeScript, showcases my coding projects, design work, and hobby builds.",
+    tags: ["Next.js", "Three.js", "Motion", "shadcn/ui", "TypeScript"],
+    year: "2026",
+  },
+  {
+    title: "LifeSkill Software",
+    description:
+      "Website with games for teaching life skills to students with autism and other developmental disabilities.",
+    tags: ["Next.js", "Clerk", "TypeScript", "Tailwind CSS"],
+    href: "https://play.lifeskills.software/",
+    year: "2025",
+  },
+  {
+    title: "Grounding Exercises",
+    description:
+      "Interactive web app with grounding exercises to help users manage anxiety and stress while in a crisis state.",
+    tags: ["React Native", "Expo", "TypeScript"],
+    year: "2025",
+  },
+  {
+    title: "Hubba",
+    description:
+      "Central platform for gaming content creators to manage their communities, content, and monetization.",
+    tags: ["React", "TypeScript", "Tailwind CSS"],
+    href: "https://github.com/jingsnx/hubba",
+    year: "2024",
+  },
+  {
+    title: "Oregon Road '83",
+    description:
+      "A video game that simulates the aftermath of nuclear war.",
+    tags: ["JavaScript"],
+    year: "2024",
+  },
+  {
+    title: "Nukemap React",
+    description:
+      "Just a React version of Nukemap, a web app that simulates the effects of nuclear detonations on a map.",
+    tags: ["React", "TypeScript"],
+    year: "2023",
+  }
 ];
 
 export const designProjects: Project[] = [
-  {
-    title: "Placeholder Design",
-    description:
-      "Replace me. A poster, logo, or brand study — describe the brief and the outcome.",
-    tags: ["Poster", "Branding"],
-    year: "2026",
-  },
 ];
 
-// Hobbies — fashion pieces and keyboards live together in one collection.
 export const hobbyProjects: Project[] = [
-  {
-    title: "Placeholder Piece",
-    description:
-      "Replace me. A garment you designed or sewed — fabric, silhouette, inspiration.",
-    tags: ["Sewing", "Outerwear"],
-    year: "2026",
-  },
-  {
-    title: "Placeholder Build",
-    description:
-      "Replace me. A keyboard build — case, switches, keycaps, and what makes it feel good.",
-    tags: ["Keyboard", "Custom"],
-    year: "2026",
-  },
+  
 ];

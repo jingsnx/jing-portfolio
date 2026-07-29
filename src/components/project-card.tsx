@@ -26,7 +26,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
           ) : null}
         </div>
         {project.year ? (
-          <span className="text-xs text-muted-foreground">{project.year}</span>
+          <span className="font-mono text-xs text-muted-foreground">{project.year}</span>
         ) : null}
       </CardHeader>
       <CardContent className="flex-1">

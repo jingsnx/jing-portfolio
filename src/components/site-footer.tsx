@@ -1,6 +1,5 @@
 import { Mail } from "lucide-react";
 
-// lucide dropped brand marks, so use GitHub's official logo path inline.
 function GithubIcon({ className }: { className?: string }) {
   return (
     <svg
