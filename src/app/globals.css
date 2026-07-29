@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-lausanne);
+  --font-mono: var(--font-space-mono);
+  --font-heading: var(--font-lausanne);
   --font-nav: var(--font-nav);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -50,9 +50,9 @@
 }
 
 :root {
+  --font-lausanne: "TWK Lausanne", "Lausanne", var(--font-geist-sans),
+    ui-sans-serif, system-ui, sans-serif;
   --background: #e0e0ff;
-  /* Text tinted deep indigo (from the blob palette) instead of neutral black,
-     so type harmonizes with the periwinkle background. */
   --foreground: #1e1b4b;
   --card: #e0e0ff;
   --card-foreground: #1e1b4b;
@@ -124,12 +124,13 @@
   * {
     @apply border-border outline-ring/50;
   }
-  /* Base color lives on <html> so the fixed -z-10 aurora (a child of <body>)
-     paints on top of it instead of being hidden behind body's background. */
   html {
     @apply bg-background font-sans;
   }
   body {
     @apply text-foreground;
+  }
+  .font-mono {
+    letter-spacing: -0.03em;
   }
 }
