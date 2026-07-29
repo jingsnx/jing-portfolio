@@ -32,8 +32,8 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jing — Portfolio",
-  description: "Coding projects, graphic design, and hobby work by Jing.",
+  title: "jing's portfolio",
+  description: ":3",
 };
 
 export default function RootLayout({
