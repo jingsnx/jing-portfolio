@@ -1,27 +1,3 @@
-export type Section = {
-  slug: "code" | "design" | "hobbies";
-  title: string;
-  tagline: string;
-};
-
-export const sections: Section[] = [
-  {
-    slug: "code",
-    title: "Code",
-    tagline: "Things I've built — apps, tools, and experiments.",
-  },
-  {
-    slug: "design",
-    title: "Design",
-    tagline: "Graphic design work, brand marks, and visual studies.",
-  },
-  {
-    slug: "hobbies",
-    title: "Hobbies",
-    tagline: "Fashion pieces and custom keyboards I make for fun.",
-  },
-];
-
 export type Project = {
   title: string;
   description: string;

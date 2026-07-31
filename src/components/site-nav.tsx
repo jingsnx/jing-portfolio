@@ -13,11 +13,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { sections } from "@/lib/content";
-
 const navLinks = [
   { href: "/", label: "Home" },
-  ...sections.map((s) => ({ href: `/${s.slug}`, label: s.title })),
+  { href: "/code", label: "Code" },
+  { href: "/design", label: "Design" },
+  { href: "/hobbies", label: "Hobbies" },
 ];
 
 function NavLink({

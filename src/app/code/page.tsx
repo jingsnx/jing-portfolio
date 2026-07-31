@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 
 import { SectionHeading } from "@/components/section-heading";
 import { ProjectGrid } from "@/components/project-grid";
-import { codeProjects, sections } from "@/lib/content";
-
-const section = sections.find((s) => s.slug === "code")!;
+import { codeProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: `${section.title} — Jing`,
-  description: section.tagline,
+  title: "Code",
+  description: "some things i've built",
 };
 
 export default function CodePage() {
   return (
     <div>
-      <SectionHeading title={section.title} tagline={section.tagline} />
+      <SectionHeading title="Code" tagline="some things i've built" />
       <ProjectGrid projects={codeProjects} />
     </div>
   );
