@@ -37,6 +37,13 @@ export type Project = {
 
 export const codeProjects: Project[] = [
   {
+    title: "lol.xd",
+    description: "An analytics tool for League of Legends.",
+    tags: ["League of Legends", "Analytics"],
+    href: "https://github.com/jingsnx/lol.xd",
+    year: "2026",
+  },
+  {
     title: "My Behavior Bridge",
     description:
       "A real-time behavior tracking and analytics platform purpose-built for special education classrooms.",
