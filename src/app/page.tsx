@@ -21,7 +21,7 @@ export default function HomePage() {
       {/* Section directory */}
       <section>
         <h2 className="sr-only">Sections</h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {sections.map((section) => (
             <Link
               key={section.slug}
@@ -32,7 +32,9 @@ export default function HomePage() {
                 <h3 className="font-nav text-xl font-semibold">{section.title}</h3>
                 <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
               </div>
-              <p className="mt-2 font-mono text-sm text-muted-foreground">{section.tagline}</p>
+              {section.tagline ? (
+                <p className="mt-2 font-mono text-sm text-muted-foreground">{section.tagline}</p>
+              ) : null}
             </Link>
           ))}
         </div>
