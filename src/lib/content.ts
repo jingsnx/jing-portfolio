@@ -1,7 +1,7 @@
 export type Section = {
-  slug: "code" | "design" | "hobbies";
+  slug: "code" | "product" | "design" | "hobbies";
   title: string;
-  tagline: string;
+  tagline?: string;
 };
 
 export const sections: Section[] = [
@@ -9,6 +9,11 @@ export const sections: Section[] = [
     slug: "code",
     title: "Code",
     tagline: "Things I've built — apps, tools, and experiments.",
+  },
+  {
+    slug: "product",
+    title: "Product",
+    tagline: "Product case studies.",
   },
   {
     slug: "design",
@@ -89,4 +94,92 @@ export const designProjects: Project[] = [
 
 export const hobbyProjects: Project[] = [
   
+];
+
+export type CaseStudySection = {
+  heading: string;
+  /** Each string renders as its own paragraph. */
+  body: string[];
+  /** Optional screenshots, shown after the paragraphs. Files live in public/. */
+  images?: CaseStudyImage[];
+};
+
+export type CaseStudyImage = {
+  /** Path under public/, e.g. "/case-studies/lol-xd/tier-rows-after.png". */
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+export type CaseStudyLink = {
+  label: string;
+  href: string;
+};
+
+export type CaseStudy = {
+  /** URL segment: /product/<slug> */
+  slug: string;
+  title: string;
+  /** One or two sentences shown on the card and as the page lede. */
+  summary: string;
+  role: string;
+  timeline: string;
+  year: string;
+  team?: string;
+  tags: string[];
+  /** Headline results, e.g. { value: "+18%", label: "D7 retention" }. */
+  metrics?: { value: string; label: string }[];
+  /** External links shown under the tags, e.g. the Figma file or the live site. */
+  links?: CaseStudyLink[];
+  /** Typical flow: Context → Problem → Research → Decisions → Outcome → Reflection. */
+  sections: CaseStudySection[];
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "lol-xd",
+    title: "lol.xd",
+    summary:
+      "Tier list sites bury the basics under every stat imaginable. lol.xd is a minimal tier list that gets players to the stats they need between loading screens and deaths.",
+    role: "Solo designer & developer",
+    timeline: "Nov 2026 – present",
+    year: "2026",
+    tags: ["Product Design", "UX", "Figma", "Next.js", "TypeScript", "Tailwind CSS"],
+    links: [
+      {
+        label: "View the Figma file",
+        href: "https://www.figma.com/design/uzWmLbSVARfb7zzhxBjXKD/lol.xd?node-id=2-2",
+      },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "I came up with lol.xd because I found it difficult to search through cluttered stats pages in the short windows I had, between loading screens and deaths. Even looking up a champion's basic stats or build took longer than it should.",
+        ],
+      },
+      {
+        heading: "Research",
+        body: [
+          "Existing sites like Lolalytics have every statistic out there, but the layout is poor, and you have to scroll just to get to the build.",
+          "OP.GG is very bloated because it hosts stats for multiple games, and it also takes a bit of scrolling and searching to get to the right stats and builds.",
+        ],
+      },
+      {
+        heading: "Decisions",
+        body: [
+          "At first I considered building a modular dashboard straight off the bat, so everyone could pick the stats they want. I decided it would be best to start with a minimal statistics site instead, so I could become familiar with the data pipelines first.",
+          "For the role filter I used the lane icons. They're very recognizable to League players, because it's how lanes are selected in the party screen before queuing.",
+          "I kept the colors muted so the important details pop out more, and extra details don't divert attention.",
+        ],
+      },
+      {
+        heading: "Outcome",
+        body: [
+          "The site doesn't use real data yet. I built it with placeholder stats because I wanted to know how the website would feel to use first. I think the current layout makes the information easier to digest, but it will most likely change.",
+          "My next big change is bringing in real data.",
+        ],
+      },
+    ],
+  },
 ];
