@@ -13,12 +13,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { sections } from "@/lib/content";
+import { hasContent, sections } from "@/lib/content";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  ...sections.map((s) => ({ href: `/${s.slug}`, label: s.title })),
-];
+// The "jing" wordmark links home; empty sections stay out of the nav.
+const navLinks = sections
+  .filter((s) => hasContent(s.slug))
+  .map((s) => ({ href: `/${s.slug}`, label: s.title }));
 
 function NavLink({
   href,
@@ -73,7 +73,7 @@ export function SiteNav() {
             </SheetTrigger>
             <SheetContent side="right" className="w-64">
               <SheetHeader>
-                <SheetTitle>Menu</SheetTitle>
+                <SheetTitle>menu</SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-4 px-4">
                 {navLinks.map((link) => (

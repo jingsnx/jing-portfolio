@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = caseStudies.find((s) => s.slug === slug);
   if (!study) return {};
-  return { title: `${study.title} — Jing`, description: study.summary };
+  return { title: `${study.title} — jing`, description: study.summary };
 }
 
 export default async function CaseStudyPage({ params }: Props) {
@@ -39,11 +39,11 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <article className="max-w-3xl">
       <Link
-        href="/product"
+        href="/work"
         className="inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" />
-        All case studies
+        all work
       </Link>
 
       <header className="mt-8">

@@ -1,54 +1,92 @@
 export type Section = {
-  slug: "code" | "product" | "design" | "hobbies";
+  slug: "work" | "design" | "play" | "about";
   title: string;
   tagline?: string;
 };
 
 export const sections: Section[] = [
   {
-    slug: "code",
-    title: "Code",
+    slug: "work",
+    title: "work",
     tagline: "Things I've built — apps, tools, and experiments.",
   },
   {
-    slug: "product",
-    title: "Product",
-    tagline: "Product case studies.",
-  },
-  {
     slug: "design",
-    title: "Design",
+    title: "design",
     tagline: "Graphic design work, brand marks, and visual studies.",
   },
   {
-    slug: "hobbies",
-    title: "Hobbies",
+    slug: "play",
+    title: "play",
     tagline: "Fashion pieces and custom keyboards I make for fun.",
   },
+  {
+    slug: "about",
+    title: "about",
+  },
 ];
+
+/** What I did on a project. Drives the role tags and the /work filter. */
+export type Role = "full stack" | "product" | "design" | "mobile";
+
+export const roleFilters: Role[] = ["full stack", "product", "design"];
+
+export type ProjectImage = {
+  /** Path under public/, e.g. "/projects/lifeskill-software.jpg". */
+  src: string;
+  alt: string;
+};
 
 export type Project = {
   title: string;
   description: string;
+  /** Tech stack. */
   tags: string[];
+  roles?: Role[];
+  /** External link: live site or repo. */
   href?: string;
   year?: string;
+  /** Card image. Featured projects without one show a tinted placeholder. */
+  image?: ProjectImage;
+  /** Slug of a case study in `caseStudies`; the card links to /work/<slug>. */
+  caseStudy?: string;
+  /** Shown in "selected work" on the homepage and as a case study row on /work. */
+  featured?: boolean;
 };
 
-export const codeProjects: Project[] = [
+export const projects: Project[] = [
   {
     title: "lol.xd",
     description: "An analytics tool for League of Legends.",
     tags: ["League of Legends", "Analytics"],
+    roles: ["product", "design", "full stack"],
     href: "https://github.com/jingsnx/lol.xd",
     year: "2026",
+    caseStudy: "lol-xd",
+    featured: true,
   },
   {
     title: "My Behavior Bridge",
     description:
       "A real-time behavior tracking and analytics platform purpose-built for special education classrooms.",
     tags: ["React Native", "Expo", "Apollo Client", "GraphQL", "Redis", "MongoDb", "ArcJet", "Clerk", "PostHog", "TypeScript"],
+    roles: ["full stack", "mobile"],
     year: "2026",
+    featured: true,
+  },
+  {
+    title: "LifeSkill Software",
+    description:
+      "Website with games for teaching life skills to students with autism and other developmental disabilities.",
+    tags: ["Next.js", "Clerk", "TypeScript", "Tailwind CSS"],
+    roles: ["full stack", "design"],
+    href: "https://play.lifeskills.software/",
+    year: "2025",
+    image: {
+      src: "/projects/lifeskill-software.jpg",
+      alt: "The LifeSkill Software games page: a grid of game cards such as Making Cents 2, Math Rocket and Morning Routine.",
+    },
+    featured: true,
   },
   {
     title: "Jing's Portfolio",
@@ -56,14 +94,6 @@ export const codeProjects: Project[] = [
       "This portfolio site, built with Next.js and TypeScript, showcases my coding projects, design work, and hobby builds.",
     tags: ["Next.js", "Three.js", "Motion", "shadcn/ui", "TypeScript"],
     year: "2026",
-  },
-  {
-    title: "LifeSkill Software",
-    description:
-      "Website with games for teaching life skills to students with autism and other developmental disabilities.",
-    tags: ["Next.js", "Clerk", "TypeScript", "Tailwind CSS"],
-    href: "https://play.lifeskills.software/",
-    year: "2025",
   },
   {
     title: "Grounding Exercises",
@@ -93,15 +123,29 @@ export const codeProjects: Project[] = [
       "Just a React version of Nukemap, a web app that simulates the effects of nuclear detonations on a map.",
     tags: ["React", "TypeScript"],
     year: "2023",
-  }
+  },
 ];
 
-export const designProjects: Project[] = [
-];
+export const featuredProjects = projects.filter((p) => p.featured);
+export const archiveProjects = projects.filter((p) => !p.featured);
 
-export const hobbyProjects: Project[] = [
-  
-];
+/** Where a project card links: its case study, else its external link. */
+export function projectLink(project: Project) {
+  if (project.caseStudy) return { href: `/work/${project.caseStudy}`, external: false };
+  if (project.href) return { href: project.href, external: true };
+  return null;
+}
+
+export const designProjects: Project[] = [];
+
+export const playProjects: Project[] = [];
+
+/** Sections with something to show. Empty ones stay out of the nav and homepage. */
+export function hasContent(slug: Section["slug"]) {
+  if (slug === "design") return designProjects.length > 0;
+  if (slug === "play") return playProjects.length > 0;
+  return true;
+}
 
 export type CaseStudySection = {
   heading: string;
@@ -124,7 +168,7 @@ export type CaseStudyLink = {
 };
 
 export type CaseStudy = {
-  /** URL segment: /product/<slug> */
+  /** URL segment: /work/<slug> */
   slug: string;
   title: string;
   /** One or two sentences shown on the card and as the page lede. */
