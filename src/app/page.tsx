@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { buttonVariants } from "@/components/ui/button";
 import { sections } from "@/lib/content";
 
 export default function HomePage() {

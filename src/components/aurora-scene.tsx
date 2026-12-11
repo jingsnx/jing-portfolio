@@ -82,24 +82,25 @@ function AuroraMesh({
   const mouse = useRef(new THREE.Vector2(0, 0));
   const mouseTarget = useRef(new THREE.Vector2(0, 0));
   const reducedMotion = useRef(false);
+  const materialRef = useRef<THREE.ShaderMaterial>(null);
 
+  // Initial values only. Per-frame updates go through materialRef, since
+  // React treats values returned from useMemo as read-only.
   const uniforms = useMemo(
     () => ({
       uResolution: { value: new THREE.Vector2(1, 1) },
       uPositions: { value: BLOBS.map(() => new THREE.Vector2()) },
-      uColors: { value: BLOBS.map((_, i) => hexToVec3(colors[i % colors.length])) },
+      uColors: { value: BLOBS.map(() => new THREE.Vector3()) },
       uRadii: { value: BLOBS.map((b) => b.radius) },
-      uIntensity: { value: intensity },
+      uIntensity: { value: 0 },
     }),
     [],
   );
 
-  useEffect(() => {
-    uniforms.uColors.value.forEach((v, i) =>
-      v.copy(hexToVec3(colors[i % colors.length])),
-    );
-    uniforms.uIntensity.value = intensity;
-  }, [uniforms, colors, intensity]);
+  const colorVecs = useMemo(
+    () => BLOBS.map((_, i) => hexToVec3(colors[i % colors.length])),
+    [colors],
+  );
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -120,12 +121,15 @@ function AuroraMesh({
   }, []);
 
   useFrame((_, delta) => {
+    const u = materialRef.current?.uniforms;
+    if (!u) return;
+
     if (!reducedMotion.current) time.current += delta * speed;
     mouse.current.lerp(mouseTarget.current, 0.05);
 
     const aspect = size.width / Math.max(size.height, 1);
     const t = time.current;
-    const positions = uniforms.uPositions.value;
+    const positions = u.uPositions.value as THREE.Vector2[];
     for (let i = 0; i < N; i++) {
       const b = BLOBS[i];
       const x = b.base[0] + b.ax * Math.sin(t * b.fx + b.phase);
@@ -135,13 +139,16 @@ function AuroraMesh({
         y + mouse.current.y * b.depth,
       );
     }
-    uniforms.uResolution.value.set(size.width, size.height);
+    u.uResolution.value.set(size.width, size.height);
+    (u.uColors.value as THREE.Vector3[]).forEach((v, i) => v.copy(colorVecs[i]));
+    u.uIntensity.value = intensity;
   });
 
   return (
     <mesh>
       <planeGeometry args={[2, 2]} />
       <shaderMaterial
+        ref={materialRef}
         vertexShader={vertexShader}
         fragmentShader={fragmentShader}
         uniforms={uniforms}
