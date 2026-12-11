@@ -3,7 +3,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/content";
 
-/** A project's screenshot, or a tinted placeholder until one is added. */
+/** A project's screenshot, or an "image coming soon" placeholder until one is added. */
 export function ProjectImage({
   project,
   sizes,
@@ -28,7 +28,7 @@ export function ProjectImage({
           aria-hidden
           className="flex h-full items-center justify-center font-mono text-sm text-muted-foreground"
         >
-          {project.title}
+          image coming soon :(
         </div>
       )}
     </div>
