@@ -1,19 +1,23 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { KeycapHero } from "@/components/keycap-hero";
 import { sections } from "@/lib/content";
 
 export default function HomePage() {
   return (
     <div className="flex flex-col gap-16">
       {/* Hero */}
-      <section className="pt-16 pb-8">
-        <p className="font-mono text-sm font-medium tracking-wide text-muted-foreground">Hi, I&apos;m Jing</p>
-        <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-          Software, design, and a few things I do on the side.
-        </h1>
-        <p className="font-mono mt-5 max-w-3xl text-md text-muted-foreground">
-          A portfolio of my coding projects, graphic design work, and hobby builds.
+      <section className="flex flex-col items-center pt-2 pb-8 text-center">
+        {/* The keycaps spell "jing"; the sr-only text keeps the heading complete. */}
+        <div className="flex w-full flex-col items-center gap-1 md:flex-row md:justify-center md:gap-2">
+          <h1 className="font-heading text-7xl font-semibold tracking-tight md:text-[84px]">
+            hi, i&apos;m<span className="sr-only"> jing</span>
+          </h1>
+          <KeycapHero className="h-36 w-full max-w-[440px] shrink-0 md:h-48 md:w-[520px] md:max-w-none" />
+        </div>
+        <p className="mt-4 max-w-4xl font-heading text-2xl text-muted-foreground md:text-[34px] md:leading-tight">
+          software, design, and a few things i do on the side.
         </p>
       </section>
 

@@ -52,7 +52,7 @@
 :root {
   --font-lausanne: "TWK Lausanne", "Lausanne", var(--font-geist-sans),
     ui-sans-serif, system-ui, sans-serif;
-  --background: #e6e1f5;
+  --background: #dfd8f2;
   --foreground: #211a3d;
   --card: #f0ecf9;
   --card-foreground: #211a3d;
@@ -60,11 +60,11 @@
   --popover-foreground: #211a3d;
   --primary: #5d4f9e;
   --primary-foreground: #ffffff;
-  --secondary: #ddd5f1;
+  --secondary: #d3c9ee;
   --secondary-foreground: #211a3d;
-  --muted: #e0d9f2;
+  --muted: #d5ccee;
   --muted-foreground: #5c5578;
-  --accent: #ddd5f1;
+  --accent: #d3c9ee;
   --accent-foreground: #211a3d;
   --destructive: oklch(0.577 0.245 27.325);
   --border: rgb(33 26 61 / 12%);
@@ -80,7 +80,7 @@
   --sidebar-foreground: #211a3d;
   --sidebar-primary: #5d4f9e;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ddd5f1;
+  --sidebar-accent: #d3c9ee;
   --sidebar-accent-foreground: #211a3d;
   --sidebar-border: rgb(33 26 61 / 12%);
   --sidebar-ring: #5d4f9e;

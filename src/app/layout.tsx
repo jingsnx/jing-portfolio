@@ -8,7 +8,6 @@ import {
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { AuroraBackground } from "@/components/aurora-background";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,7 +46,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${navFont.variable} ${spaceMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <AuroraBackground />
         <SiteNav />
         <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
           {children}
