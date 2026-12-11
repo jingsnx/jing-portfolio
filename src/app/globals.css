@@ -52,38 +52,38 @@
 :root {
   --font-lausanne: "TWK Lausanne", "Lausanne", var(--font-geist-sans),
     ui-sans-serif, system-ui, sans-serif;
-  --background: #e0e0ff;
-  --foreground: #1e1b4b;
-  --card: #e0e0ff;
-  --card-foreground: #1e1b4b;
-  --popover: oklch(1 0 0);
-  --popover-foreground: #1e1b4b;
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: #26224d;
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: #56527e;
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: #26224d;
+  --background: #e6e1f5;
+  --foreground: #211a3d;
+  --card: #f0ecf9;
+  --card-foreground: #211a3d;
+  --popover: #f0ecf9;
+  --popover-foreground: #211a3d;
+  --primary: #5d4f9e;
+  --primary-foreground: #ffffff;
+  --secondary: #ddd5f1;
+  --secondary-foreground: #211a3d;
+  --muted: #e0d9f2;
+  --muted-foreground: #5c5578;
+  --accent: #ddd5f1;
+  --accent-foreground: #211a3d;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: rgb(33 26 61 / 12%);
+  --input: rgb(33 26 61 / 15%);
+  --ring: #5d4f9e;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #f0ecf9;
+  --sidebar-foreground: #211a3d;
+  --sidebar-primary: #5d4f9e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ddd5f1;
+  --sidebar-accent-foreground: #211a3d;
+  --sidebar-border: rgb(33 26 61 / 12%);
+  --sidebar-ring: #5d4f9e;
 }
 
 .dark {

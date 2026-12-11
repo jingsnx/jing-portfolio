@@ -17,7 +17,7 @@ export function CaseStudyCard({ study, index = 0 }: { study: CaseStudy; index?: 
     >
       <Link
         href={`/product/${study.slug}`}
-        className="group block rounded-xl bg-card p-6 ring-1 ring-foreground/10 transition-colors hover:bg-[color-mix(in_oklch,var(--card),black_7%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-8"
+        className="group block rounded-xl bg-card p-6 ring-1 ring-foreground/10 transition-colors hover:bg-[color-mix(in_oklch,var(--card),var(--foreground)_6%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
