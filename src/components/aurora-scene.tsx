@@ -21,7 +21,7 @@ const BLOBS = [
 ];
 const N = BLOBS.length;
 
-const DEFAULT_COLORS = ["#7da1e8", "#a195e6", "#eb9bdd", "#6366f1", "#c6c6f7"];
+const DEFAULT_COLORS = ["#96a6dc", "#b5a2e0", "#dfa6cb", "#5d4f9e", "#d0c8ef"];
 
 function hexToVec3(hex: string) {
   const n = parseInt(hex.replace("#", ""), 16);
