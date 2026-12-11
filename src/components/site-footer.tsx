@@ -16,7 +16,9 @@ function GithubIcon({ className }: { className?: string }) {
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-background/50">
-      <div className="mx-auto flex max-w-5xl items-center gap-4 px-6 py-5 text-muted-foreground">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-5 text-muted-foreground">
+        <span className="font-mono text-sm">© {new Date().getFullYear()} jing</span>
+        <div className="flex items-center gap-4">
         <a
           href="mailto:jingsngo@gmail.com"
           aria-label="Email"
@@ -33,6 +35,7 @@ export function SiteFooter() {
         >
           <GithubIcon className="size-5" />
         </a>
+        </div>
       </div>
     </footer>
   );
