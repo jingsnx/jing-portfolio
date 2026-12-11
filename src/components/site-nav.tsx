@@ -15,7 +15,8 @@ import {
 } from "@/components/ui/sheet";
 import { hasContent, sections } from "@/lib/content";
 
-// The "jing" wordmark links home; empty sections stay out of the nav.
+// The "jing" wordmark links home (the phone menu also lists "home");
+// empty sections stay out of the nav.
 const navLinks = sections
   .filter((s) => hasContent(s.slug))
   .map((s) => ({ href: `/${s.slug}`, label: s.title }));
@@ -37,7 +38,7 @@ function NavLink({
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "font-nav text-sm transition-colors hover:text-foreground",
+        "font-nav text-base transition-colors hover:text-foreground",
         active ? "text-foreground font-medium" : "text-muted-foreground",
       )}
     >
@@ -53,12 +54,15 @@ export function SiteNav() {
 
   return (
     <header className="sticky top-0 z-40 bg-background/80 backdrop-blur">
-      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <Link href="/" className="font-heading text-lg font-semibold tracking-tight">
+      <nav className="mx-auto flex h-18 max-w-5xl items-center justify-between px-6">
+        <Link
+          href="/"
+          className="font-heading text-xl font-semibold tracking-tight transition-colors hover:text-primary"
+        >
           jing
         </Link>
 
-        <div className="hidden items-center gap-6 sm:flex">
+        <div className="hidden items-center gap-8 sm:flex">
           {navLinks.map((link) => (
             <NavLink key={link.href} {...link} active={isActive(link.href)} />
           ))}
@@ -69,14 +73,14 @@ export function SiteNav() {
             <SheetTrigger
               render={<Button variant="ghost" size="icon" aria-label="Open menu" />}
             >
-              <Menu className="size-5" />
+              <Menu className="size-6" />
             </SheetTrigger>
             <SheetContent side="right" className="w-64">
               <SheetHeader>
                 <SheetTitle>menu</SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-4 px-4">
-                {navLinks.map((link) => (
+                {[{ href: "/", label: "home" }, ...navLinks].map((link) => (
                   <NavLink key={link.href} {...link} active={isActive(link.href)} />
                 ))}
               </div>
