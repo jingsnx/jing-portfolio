@@ -62,6 +62,10 @@ export const projects: Project[] = [
     roles: ["product", "design", "full stack"],
     href: "https://github.com/jingsnx/lol.xd",
     year: "2026",
+    image: {
+      src: "/projects/lol-xd.jpg",
+      alt: "The lol.xd tier list page: a Patch 26.24 tier list with role filters and a table of champions with tier, win, pick and ban rates.",
+    },
     caseStudy: "lol-xd",
     featured: true,
   },
