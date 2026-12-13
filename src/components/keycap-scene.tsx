@@ -26,8 +26,8 @@ const PRESS_DEPTH = 0.14;
 
 // Typing intro timings (ms).
 const TYPE_START = 700;
-const TYPE_STEP = 260;
-const TYPE_HOLD = 150;
+const TYPE_STEP = 340;
+const TYPE_HOLD = 190;
 
 // Cherry-profile keycap: flat sides tapering steeply to a smaller top,
 // crisp edges with small fillets, and a cylindrical dish scooped into the top.
