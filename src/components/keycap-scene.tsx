@@ -274,7 +274,7 @@ function Keycap({
   );
 }
 
-function KeyRow() {
+function KeyRow({ playIntro }: { playIntro: boolean }) {
   const { viewport } = useThree();
   const pressed = useRef<boolean[]>(KEYS.map(() => false));
   const reducedMotion = useRef(false);
@@ -295,30 +295,32 @@ function KeyRow() {
     const onUp = (e: KeyboardEvent) => setKey(e, false);
     const onBlur = () => pressed.current.fill(false);
 
-    // Intro: "type" J-I-N-G once, as if the name is being typed out.
-    const timers: number[] = [];
-    if (!mq.matches) {
-      KEYS.forEach((_, i) => {
-        const at = TYPE_START + i * TYPE_STEP;
-        timers.push(window.setTimeout(() => (pressed.current[i] = true), at));
-        timers.push(
-          window.setTimeout(() => (pressed.current[i] = false), at + TYPE_HOLD),
-        );
-      });
-    }
-
     mq.addEventListener("change", onPref);
     window.addEventListener("keydown", onDown);
     window.addEventListener("keyup", onUp);
     window.addEventListener("blur", onBlur);
     return () => {
-      timers.forEach((t) => window.clearTimeout(t));
       mq.removeEventListener("change", onPref);
       window.removeEventListener("keydown", onDown);
       window.removeEventListener("keyup", onUp);
       window.removeEventListener("blur", onBlur);
     };
   }, []);
+
+  // Intro: "type" J-I-N-G once, as if the name is being typed out. Waits
+  // until the loader starts lifting so it isn't played behind the cover.
+  useEffect(() => {
+    if (!playIntro || reducedMotion.current) return;
+    const timers: number[] = [];
+    KEYS.forEach((_, i) => {
+      const at = TYPE_START + i * TYPE_STEP;
+      timers.push(window.setTimeout(() => (pressed.current[i] = true), at));
+      timers.push(
+        window.setTimeout(() => (pressed.current[i] = false), at + TYPE_HOLD),
+      );
+    });
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [playIntro]);
 
   // Shrink the row to fit narrow screens.
   const scale = Math.min(1, viewport.width / (ROW_WIDTH + 0.8));
@@ -351,6 +353,22 @@ function StudioEnvironment() {
   return <primitive object={env} attach="environment" />;
 }
 
+// Calls onReady once the first frame has been drawn: by then the shaders
+// have compiled and the keycaps are on screen.
+function ReadySignal({ onReady }: { onReady?: () => void }) {
+  const frames = useRef(0);
+  const callback = useRef(onReady);
+  useEffect(() => {
+    callback.current = onReady;
+  }, [onReady]);
+  // A frame's callback runs before it renders, so the second callback
+  // follows the first drawn frame.
+  useFrame(() => {
+    if (frames.current++ === 1) callback.current?.();
+  });
+  return null;
+}
+
 // Reads a CSS color variable as a THREE.Color. A 2D canvas normalizes any
 // CSS color syntax (hex, rgb, oklch) to sRGB pixels.
 function cssColor(name: string, fallback: string) {
@@ -365,7 +383,13 @@ function cssColor(name: string, fallback: string) {
   return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
 }
 
-export default function KeycapScene() {
+export default function KeycapScene({
+  onReady,
+  playIntro = true,
+}: {
+  onReady?: () => void;
+  playIntro?: boolean;
+}) {
   // The page background, so the canvas blends in and the jelly refracts it.
   const background = useMemo(() => cssColor("--background", "#dfd8f2"), []);
 
@@ -385,7 +409,8 @@ export default function KeycapScene() {
       <ambientLight intensity={0.75} />
       <directionalLight position={[3, 5, 4]} intensity={0.75} />
       <directionalLight position={[-4, 2, 3]} intensity={0.25} color="#d0c8ef" />
-      <KeyRow />
+      <KeyRow playIntro={playIntro} />
+      <ReadySignal onReady={onReady} />
     </Canvas>
   );
 }
