@@ -226,13 +226,24 @@ export const caseStudies: CaseStudy[] = [
           "At first I considered building a modular dashboard straight off the bat, so everyone could pick the stats they want. I decided it would be best to start with a minimal statistics site instead, so I could become familiar with the data pipelines first.",
           "For the role filter I used the lane icons. They're very recognizable to League players, because it's how lanes are selected in the party screen before queuing.",
           "I kept the colors muted so the important details pop out more, and extra details don't divert attention.",
+          "Later I went back to the background, because it felt a little too light for a conventional dark mode, and made it much darker. My long-term goal is to have dark, light, and high contrast themes, with at least AA contrast.",
+          "I was slowly building up the filters, but after messing with some real data it seemed right to add rank and region sooner rather than later. I made custom dropdowns for them to keep the appearance consistent throughout the app.",
+          "I show the match count under the table to give players a sense of how reliable the stats are. A win rate based on 10,000 matches is more reliable than one based on 1,000.",
         ],
       },
       {
         heading: "Outcome",
         body: [
-          "The site doesn't use real data yet. I built it with placeholder stats because I wanted to know how the website would feel to use first. I think the current layout makes the information easier to digest, but it will most likely change.",
-          "My next big change is bringing in real data.",
+          "I built the site with placeholder stats first because I wanted to know how it would feel to use. It now runs on real match data, starting with Emerald and above in North America. The other ranks and regions don't have stats yet.",
+          "I think the current layout makes the information easier to digest, but it will most likely change.",
+          "Next, I'm moving the crawler to Kubernetes so I can run it remotely, and I've started moving the match data to Neon, a hosted Postgres database.",
+        ],
+      },
+      {
+        heading: "Reflection",
+        body: [
+          "Since the site is purely for displaying stats, I think building the UI first was okay. Mapping out how I wanted it to function, and how intuitive it felt to use, let me decide what types of data to display and how to display them.",
+          "Bringing in real data made me realize the scale of the data behind popular sites like Lolalytics and OP.GG. I didn't imagine how many matches it takes to reach proper accuracy.",
         ],
       },
     ],
