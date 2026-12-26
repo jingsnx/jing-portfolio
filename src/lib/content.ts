@@ -229,14 +229,23 @@ export const caseStudies: CaseStudy[] = [
           "Later I went back to the background, because it felt a little too light for a conventional dark mode, and made it much darker. My long-term goal is to have dark, light, and high contrast themes, with at least AA contrast.",
           "I was slowly building up the filters, but after messing with some real data it seemed right to add rank and region sooner rather than later. I made custom dropdowns for them to keep the appearance consistent throughout the app.",
           "I show the match count under the table to give players a sense of how reliable the stats are. A win rate based on 10,000 matches is more reliable than one based on 1,000.",
+          "Later I added a games column to every row too. My project isn't on the same scale as the larger sites, so I wanted to give players a sense of how accurate each champion's pool of games is. I think it makes the other numbers easier to trust.",
+          "I wanted to move everything off my own computer before I launch the site. The crawler now runs on Kubernetes as a cron job that adds new data and removes outdated data every night, and the site reads its stats from Neon, a hosted Postgres database.",
+        ],
+        images: [
+          {
+            src: "/case-studies/lol-xd/tier-list-games-column.png",
+            alt: "The lol.xd tier list filtered to top lane, Emerald and above, in North America. Irelia, Olaf and Akali are the first three rows, all S tier, with columns for win, pick and ban rates, number of games and role.",
+            caption: "The tier list with the new games column",
+          },
         ],
       },
       {
         heading: "Outcome",
         body: [
-          "I built the site with placeholder stats first because I wanted to know how it would feel to use. It now runs on real match data, starting with Emerald and above in North America. The other ranks and regions don't have stats yet.",
-          "I think the current layout makes the information easier to digest, but it will most likely change.",
-          "Next, I'm moving the crawler to Kubernetes so I can run it remotely, and I've started moving the match data to Neon, a hosted Postgres database.",
+          "I built the site with placeholder stats first because I wanted to know how it would feel to use. It now runs on real match data that updates every night. North America and Korea have stats for every rank, while EU West and EU Nordic & East are still missing some.",
+          "I think it's looking better overall, and the current layout makes the information easier to digest, but it will most likely change.",
+          "Next is the tier ranking. The current formula is a placeholder, because I wanted to start collecting data first. A true ranking isn't so simple, since a lot of factors influence a champion's strength, like the meta of each region and how they do into other meta champions.",
         ],
       },
       {
@@ -244,6 +253,7 @@ export const caseStudies: CaseStudy[] = [
         body: [
           "Since the site is purely for displaying stats, I think building the UI first was okay. Mapping out how I wanted it to function, and how intuitive it felt to use, let me decide what types of data to display and how to display them.",
           "Bringing in real data made me realize the scale of the data behind popular sites like Lolalytics and OP.GG. I didn't imagine how many matches it takes to reach proper accuracy.",
+          "This was my first time using Kubernetes for a project, and it was a cool learning experience.",
         ],
       },
     ],
